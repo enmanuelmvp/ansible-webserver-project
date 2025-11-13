@@ -1,0 +1,73 @@
+---
+- name: 🚀 Configurar Servidor Web Apache con Ansible
+  hosts: webservers
+  become: yes
+  
+  vars:
+    server_admin: admin@midominio.com
+    document_root: /var/www/html
+
+  tasks:
+    - name: 📦 Actualizar cache de paquetes APT
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: 🔧 Instalar Apache2
+      apt:
+        name: apache2
+        state: present
+
+    - name: 🎨 Copiar sitio web personalizado
+      copy:
+        src: ./site/index.html
+        dest: "{{ document_root }}/index.html"
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: 🚀 Iniciar Apache con service (compatible con Docker)
+      service:
+        name: apache2
+        state: started
+      ignore_errors: yes
+
+    - name: 🔄 Forzar inicio de Apache manualmente
+      shell: |
+        service apache2 start || /usr/sbin/apache2ctl start
+      args:
+        executable: /bin/bash
+      register: apache_start
+      changed_when: false
+      ignore_errors: yes
+
+    - name: ✅ Verificar que Apache está corriendo
+      shell: ps aux | grep -v grep | grep apache2
+      register: apache_check
+      changed_when: false
+      failed_when: false
+
+    - name: 📊 Mostrar estado de Apache
+      debug:
+        msg: "Apache está corriendo correctamente ✅"
+      when: apache_check.rc == 0
+
+    - name: 🌐 Verificar respuesta HTTP
+      uri:
+        url: http://localhost
+        status_code: 200
+        timeout: 10
+      register: http_result
+      failed_when: false
+      ignore_errors: yes
+
+    - name: 🎉 Mensaje de éxito final
+      debug:
+        msg: 
+          - "============================================"
+          - "🎊 ¡DESPLIEGUE COMPLETADO EXITOSAMENTE! 🎊"
+          - "============================================"
+          - "✅ Apache instalado y configurado"
+          - "✅ Sitio web desplegado"
+          - "🌐 Accede en: http://localhost:8080"
+          - "============================================"

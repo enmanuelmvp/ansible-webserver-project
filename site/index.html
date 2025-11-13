@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Ansible + Docker Lab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+           background: linear-gradient(135deg, #ff4b2b 0%, #ff416c 100%);
+
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            padding: 60px;
+            max-width: 900px;
+            text-align: center;
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .logo {
+            font-size: 6em;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+        
+        h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+        
+        .subtitle {
+            font-size: 1.4em;
+            color: #666;
+            margin: 20px 0 40px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tech-badge {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .tech-badge:hover {
+            transform: translateY(-5px);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+        
+        .info-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .info-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .success-banner {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-size: 1.2em;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(72, 187, 120, 0.3);
+        }
+        
+        .footer {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+            color: #999;
+        }
+        
+        .emoji-divider {
+            font-size: 2em;
+            margin: 20px 0;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🐳</div>
+        <h1>¡Despliegue Exitoso!</h1>
+        <p class="subtitle">Automatización con <strong>Ansible</strong> + <strong>Docker</strong></p>
+        
+        <div class="success-banner">
+            ✅ ¡Servidor Web Apache Configurado Automáticamente!
+        </div>
+        
+        <div class="emoji-divider">⚡ 🚀 ⚡</div>
+        
+        <div class="tech-stack">
+            <div class="tech-badge">🐳 Docker</div>
+            <div class="tech-badge">🔴 Ansible</div>
+            <div class="tech-badge">🌐 Apache</div>
+            <div class="tech-badge">🐧 Linux</div>
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📦 Contenedor</h3>
+                <p><strong>Nombre:</strong> ansible-webserver<br>
+                <strong>Puerto:</strong> 8080<br>
+                <strong>Estado:</strong> ✅ Activo</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🔧 Automatización</h3>
+                <p><strong>Herramienta:</strong> Ansible<br>
+                <strong>Playbook:</strong> playbook.yml<br>
+                <strong>Estado:</strong> ✅ Ejecutado</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🌐 Servidor Web</h3>
+                <p><strong>Software:</strong> Apache 2.4<br>
+                <strong>Root:</strong> /var/www/html<br>
+                <strong>Estado:</strong> ✅ Corriendo</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>📊 Acceso</h3>
+                <p><strong>HTTP:</strong> localhost:8080<br>
+                <strong>SSH:</strong> localhost:2222<br>
+                <strong>Usuario:</strong> ansible</p>
+            </div>
+        </div>
+        
+        <div style="background: #f8f9fa; padding: 30px; border-radius: 15px; margin: 30px 0; text-align: left;">
+            <h3 style="color: #667eea; margin-bottom: 15px;">💡 Comandos Útiles:</h3>
+            <p style="margin: 10px 0;"><code>docker-compose up -d</code> - Levantar contenedor</p>
+            <p style="margin: 10px 0;"><code>ansible-playbook -i inventory.ini playbook.yml</code> - Ejecutar playbook</p>
+            <p style="margin: 10px 0;"><code>docker exec -it ansible-webserver bash</code> - Acceder al contenedor</p>
+        </div>
+        
+        <div class="footer">
+            <p style="font-size: 1.1em; margin-bottom: 10px;">
+                🎓 <strong>Práctica de DevOps & Automatización</strong>
+            </p>
+            <p>Creado con 💜 usando Ansible + Docker</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">
+                ⭐ Infrastructure as Code | ⚡ Automatización Total
+            </p>
+        </div>
+    </div>
+</body>
+</html>

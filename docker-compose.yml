@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  # 🖥️ Servidor web que vamos a configurar con Ansible
+  webserver:
+    build: .
+    container_name: ansible-webserver
+    hostname: webserver
+    ports:
+      - "2222:22"    # SSH
+      - "8080:80"    # HTTP
+    networks:
+      - ansible-net
+    tty: true
+
+networks:
+  ansible-net:
+    driver: bridge

@@ -1,0 +1,21 @@
+cat > .gitignore << 'EOF'
+# Ansible
+*.retry
+.ansible/
+
+# SSH Keys
+*.pem
+*.key
+id_rsa*
+
+# Variables sensibles
+vault.yml
+secrets.yml
+
+# Logs
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+EOF
